@@ -99,7 +99,7 @@
 
         <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/30 z-20 hidden transition-opacity"></div>
 
-        <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 overflow-y-auto flex flex-col">
+        <main class="flex-1 min-w-0 max-w-7xl w-full mx-auto p-4 sm:p-6 overflow-y-auto flex flex-col">
 
             <div id="viewInicio" class="flex-1 flex flex-col items-center justify-center gap-8 py-12">
                 <div class="text-center max-w-xl">
@@ -330,7 +330,7 @@
                 </div>
             </div>
 
-            <div id="viewPedidos" class="hidden flex-col gap-6 flex-1">
+            <div id="viewPedidos" class="hidden flex-col gap-6 flex-1 min-w-0 w-full">
                 <!-- PANTALLA INTERMEDIA: DOS ICONOS (POR PROVEEDOR / POR ARTÍCULO) -->
                 <div id="panelSelectorTipoPedido" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center justify-center gap-6">
                     <div class="text-center max-w-lg">
@@ -356,7 +356,7 @@
                 </div>
 
                 <!-- SUB-MODO 1: POR PROVEEDOR -->
-                <div id="panelPedidoPorProveedor" class="hidden flex-col gap-6">
+                <div id="panelPedidoPorProveedor" class="hidden flex-col gap-6 min-w-0 w-full">
                     <div class="flex items-center justify-between gap-2">
                         <button type="button" onclick="volverASelectorTipoPedido()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition">
                             ← Elegir modo de pedido
@@ -384,7 +384,7 @@
                         <div class="hidden sm:block"></div>
                     </div>
 
-                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col flex-1">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col flex-1 min-w-0 w-full">
                         <div class="flex justify-between items-center border-b pb-3 mb-4">
                             <div class="flex items-center gap-3 flex-wrap">
                                 <h2 class="text-base font-semibold text-slate-700">🛒 Listado de Artículos del Proveedor</h2>
@@ -2148,11 +2148,11 @@
             });
             let html = '<div class="flex flex-col gap-4">';
             for (const [familia, items] of Object.entries(familiasMap)) {
-                html += '<div class="border rounded-lg overflow-hidden bg-white shadow-sm">' +
+                html += '<div class="border rounded-lg overflow-hidden bg-white shadow-sm w-full max-w-full">' +
                     '<div class="bg-slate-100 px-4 py-2 border-b flex justify-between items-center">' +
                     '<h3 class="text-xs font-bold text-slate-700 uppercase">📁 ' + familia + '</h3>' +
                     '<span class="text-[11px] bg-slate-200 px-2 py-0.5 rounded font-semibold">' + items.length + ' ítems</span></div>' +
-                    '<table class="text-left text-xs" style="min-width: 720px; width: 720px;"><thead class="bg-slate-50 text-slate-500 border-b">' +
+                    '<div class="w-full overflow-x-auto" style="overflow-x: auto; -webkit-overflow-scrolling: touch;"><table class="text-left text-xs" style="min-width: 720px; width: 720px;"><thead class="bg-slate-50 text-slate-500 border-b">' +
                     '<tr><th class="p-2 w-28">Artículo #</th><th class="p-2">Descripción</th><th class="p-2 w-28 text-right">CANTIDAD</th><th class="p-2 w-56">OBSERVACIÓN</th></tr></thead>' +
                     '<tbody class="divide-y divide-slate-100">' +
                     items.map(it => {
@@ -2164,7 +2164,7 @@
                             '<td class="p-2 text-right"><input type="number" step="any" min="0" value="' + qty + '" oninput="actualizarCantidadPedido(this, \x27' + cod + '\x27)" placeholder="" class="w-24 text-right text-xs border rounded p-1 font-bold text-emerald-700 bg-emerald-50/30"></td>' +
                             '<td class="p-2"><input type="text" value="' + obs.replace(/"/g, '&quot;') + '" oninput="actualizarObservacionPedido(this, \x27' + cod + '\x27)" placeholder="Comentario / observación..." class="w-full text-xs border rounded p-1 bg-slate-50"></td></tr>';
                     }).join('') +
-                    '</tbody></table></div>';
+                    '</tbody></table></div></div>';
             }
             html += '</div>';
             cont.innerHTML = html;
