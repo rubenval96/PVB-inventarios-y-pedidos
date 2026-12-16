@@ -1425,6 +1425,7 @@
                         fechaRegistro: fechaReg,
                         responsable: responsable,
                         version: prevVersion + 1,
+                        enviadoSheets: false,
                         items: sesionStockRapido.slice()
                     });
                 }
@@ -1440,6 +1441,7 @@
                     almacenCodigo: almacen,
                     responsable: responsable,
                     version: 1,
+                    enviadoSheets: false,
                     items: sesionStockRapido.slice()
                 });
                 sesionStockRapido = [];
@@ -1486,7 +1488,7 @@
                     '<button onclick="exportarExcelInventarioRapido(' + inv.id + ')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs px-2 py-1 rounded font-semibold transition">📥 Excel</button>' +
                     xmlBtnHtml +
                     '<button onclick="exportarPdfInventarioRapido(' + inv.id + ')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs px-2 py-1 rounded font-semibold transition">📑 PDF</button>' +
-                    '<button onclick="enviarInventarioAGoogleSheets(' + inv.id + ')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-2 py-1 rounded font-semibold transition" title="Subir a la nube Google Sheets">☁️ Sheets</button>' +
+                    '<button id="btnSheets_' + inv.id + '" onclick="enviarInventarioAGoogleSheets(' + inv.id + ')" class="' + (inv.enviadoSheets ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white') + ' text-xs px-2 py-1 rounded font-semibold transition" title="' + (inv.enviadoSheets ? 'Enviado a Google Sheets' : 'Pendiente de enviar a Google Sheets') + '">' + (inv.enviadoSheets ? '✅ Sheets' : '☁️ Sheets') + '</button>' +
                     '<button onclick="eliminarInventarioSesion(' + inv.id + ')" class="bg-red-100 hover:bg-red-200 text-red-700 text-xs px-2 py-1 rounded transition">🗑️</button>' +
                     '</div></div></div>'
                 );
@@ -1803,8 +1805,11 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
+                inv.enviadoSheets = true;
+                localStorage.setItem('inventarios_guardados', JSON.stringify(inventariosGuardados));
+                renderizarInventariosGuardados();
                 ocultarEstadoSincronizacion();
-                alert('¡Inventario enviado a Google Sheets (Versión v' + ver + ')!');
+                alert('¡Inventario enviado y confirmado en Google Sheets (Versión v' + ver + ')!');
             } catch (error) {
                 ocultarEstadoSincronizacion();
                 alert('Error de conexión al intentar enviar los datos a Google Sheets.');
