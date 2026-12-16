@@ -106,20 +106,12 @@
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-2">¿Qué deseas realizar hoy?</h2>
                     <p class="text-sm text-slate-500">Selecciona el módulo de trabajo correspondiente.</p>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-6xl px-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-5xl px-4">
                     <div onclick="cambiarModulo('inventario')" class="bg-white hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-500 rounded-2xl p-6 shadow-sm transition cursor-pointer flex flex-col items-center text-center gap-4 group">
                         <div class="w-16 h-16 bg-blue-100 group-hover:bg-blue-600 text-blue-600 group-hover:text-white rounded-2xl flex items-center justify-center text-3xl transition">📦</div>
                         <div>
-                            <h3 class="text-lg font-bold text-slate-800">Conteo Rápido</h3>
-                            <p class="text-xs text-slate-500 mt-1">Recuento libre, exportación Excel/XML/PDF y envío versionado a Sheets.</p>
-                        </div>
-                    </div>
-
-                    <div onclick="cambiarModulo('stock')" class="bg-white hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-500 rounded-2xl p-6 shadow-sm transition cursor-pointer flex flex-col items-center text-center gap-4 group">
-                        <div class="w-16 h-16 bg-sky-100 group-hover:bg-sky-600 text-sky-600 group-hover:text-white rounded-2xl flex items-center justify-center text-3xl transition">📊</div>
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-800">Inventario y Stock XML</h3>
-                            <p class="text-xs text-slate-500 mt-1">Cruzando stock del sistema Marino11 vs recuento físico.</p>
+                            <h3 class="text-lg font-bold text-slate-800">Inventarios</h3>
+                            <p class="text-xs text-slate-500 mt-1">Conteo X Lote, Conteo Sin Lote y cruzado con Stock XML Marino11.</p>
                         </div>
                     </div>
 
@@ -141,11 +133,49 @@
                 </div>
             </div>
 
-            <div id="viewInventario" class="hidden grid-cols-1 lg:grid-cols-3 gap-6 flex-1">
+            <div id="viewInventario" class="hidden flex-col gap-6 flex-1 min-w-0 w-full">
+                <!-- PANTALLA INTERMEDIA INVENTARIOS: 3 OPCIONES -->
+                <div id="panelSelectorTipoInventario" class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col items-center justify-center gap-6">
+                    <div class="text-center max-w-xl">
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">Módulo de Inventarios</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Selecciona el tipo de inventario que deseas realizar:</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-4xl">
+                        <div onclick="abrirConteoModo('Conteo X Lote')" class="bg-blue-50/40 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-500 rounded-2xl p-6 shadow-sm transition cursor-pointer flex flex-col items-center text-center gap-3 group">
+                            <div class="w-16 h-16 bg-blue-100 group-hover:bg-blue-600 text-blue-700 group-hover:text-white rounded-2xl flex items-center justify-center text-3xl transition">🏷️</div>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-800">1. Conteo X Lote</h3>
+                                <p class="text-xs text-slate-500 mt-1">Recuento por lote y caducidad con exportación Excel, XML y PDF.</p>
+                            </div>
+                        </div>
+
+                        <div onclick="abrirConteoModo('Conteo Sin Lote')" class="bg-amber-50/40 hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-500 rounded-2xl p-6 shadow-sm transition cursor-pointer flex flex-col items-center text-center gap-3 group">
+                            <div class="w-16 h-16 bg-amber-100 group-hover:bg-amber-600 text-amber-700 group-hover:text-white rounded-2xl flex items-center justify-center text-3xl transition">🔢</div>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-800">2. Conteo Sin Lote</h3>
+                                <p class="text-xs text-slate-500 mt-1">Recuento bruto de unidades por artículo sin lote ni caducidad.</p>
+                            </div>
+                        </div>
+
+                        <div onclick="cambiarModulo('stock')" class="bg-sky-50/40 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-500 rounded-2xl p-6 shadow-sm transition cursor-pointer flex flex-col items-center text-center gap-3 group">
+                            <div class="w-16 h-16 bg-sky-100 group-hover:bg-sky-600 text-sky-700 group-hover:text-white rounded-2xl flex items-center justify-center text-3xl transition">📊</div>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-800">3. Inventarios y Stock XML</h3>
+                                <p class="text-xs text-slate-500 mt-1">Cruza el stock del sistema Marino11 vs recuento físico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MOTOR COMPARTIDO CONTEO X LOTE / CONTEO SIN LOTE -->
+                <div id="panelFormularioConteoInv" class="hidden grid-cols-1 lg:grid-cols-3 gap-6 flex-1 min-w-0 w-full">
                 <section class="lg:col-span-1 bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col gap-4">
-                    <div class="flex justify-between items-center border-b pb-2">
-                        <h2 class="text-base font-semibold text-slate-700">📝 Conteo Rápido</h2>
-                        <span id="badgeModoInv" class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-normal">Modo: Nuevo</span>
+                    <div class="flex justify-between items-center border-b pb-2 gap-2">
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="volverASelectorTipoInventario()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1 rounded transition">← Menú</button>
+                            <h2 id="tituloFormularioConteoInv" class="text-base font-semibold text-slate-700">📝 Conteo X Lote</h2>
+                        </div>
+                        <span id="badgeModoInv" class="text-xs px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">Conteo X Lote</span>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
@@ -200,7 +230,7 @@
                         <span id="lblFamiliaInv" class="text-xs font-semibold text-slate-700 truncate block">-</span>
                     </div>
 
-                    <div>
+                    <div id="bloqueCampoLoteInv">
                         <div class="flex justify-between items-center mb-1">
                             <label class="block text-xs font-semibold text-slate-600">Lote *</label>
                             <span id="sugerenciaLoteInfo" class="text-[10px] text-blue-600 cursor-pointer hover:underline hidden" onclick="usarUltimoLote()">🔄 Usar último lote</span>
@@ -209,11 +239,11 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
-                        <div>
+                        <div id="bloqueCampoVencInv">
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Vencimiento *</label>
                             <input type="date" id="txtVencimientoInv" class="w-full text-sm border border-slate-300 rounded p-2">
                         </div>
-                        <div>
+                        <div id="bloqueCampoStockInv" class="col-span-1">
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Cantidad *</label>
                             <input type="number" step="any" id="txtStockInv" placeholder="0.00" class="w-full text-sm border border-slate-300 rounded p-2 font-bold text-blue-600">
                         </div>
@@ -261,7 +291,7 @@
 
                     <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col">
                         <div class="flex justify-between items-center border-b pb-3 mb-4">
-                            <h2 class="text-base font-semibold text-slate-700">📂 Inventarios Guardados (Conteo Rápido)</h2>
+                            <h2 class="text-base font-semibold text-slate-700">📂 Inventarios Guardados (Conteo X Lote / Conteo Sin Lote)</h2>
                             <span id="contadorInventariosGuardados" class="bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-full">0 guardados</span>
                         </div>
                         <div class="flex-1 overflow-x-auto max-h-80">
@@ -271,6 +301,7 @@
                         </div>
                     </div>
                 </section>
+                </div>
             </div>
 
             <div id="viewStock" class="hidden flex-col gap-6 flex-1">
@@ -683,6 +714,7 @@
         let registrosFuenteConsolidador = [];
         let lineasConsolidadasActuales = [];
 
+        let modoConteoActual = 'Conteo X Lote';
         let sesionStockRapido = JSON.parse(localStorage.getItem('sesion_stock_rapido')) || [];
         let articuloSeleccionadoInv = null;
         let editIndexLineaInv = null;
@@ -863,7 +895,7 @@
             document.getElementById('viewInicio').classList.remove('hidden');
             document.getElementById('viewInicio').classList.add('flex');
             document.getElementById('viewInventario').classList.add('hidden');
-            document.getElementById('viewInventario').classList.remove('grid');
+            document.getElementById('viewInventario').classList.remove('flex');
             document.getElementById('viewStock').classList.add('hidden');
             document.getElementById('viewStock').classList.remove('flex');
             document.getElementById('viewPedidos').classList.add('hidden');
@@ -880,7 +912,7 @@
             mostrarBotonesNav();
 
             document.getElementById('viewInventario').classList.add('hidden');
-            document.getElementById('viewInventario').classList.remove('grid');
+            document.getElementById('viewInventario').classList.remove('flex');
             document.getElementById('viewStock').classList.add('hidden');
             document.getElementById('viewStock').classList.remove('flex');
             document.getElementById('viewPedidos').classList.add('hidden');
@@ -890,8 +922,9 @@
 
             if (mod === 'inventario') {
                 document.getElementById('viewInventario').classList.remove('hidden');
-                document.getElementById('viewInventario').classList.add('grid');
-                document.getElementById('lblModuloActivo').textContent = 'Módulo: Conteo Rápido';
+                document.getElementById('viewInventario').classList.add('flex');
+                document.getElementById('lblModuloActivo').textContent = 'Módulo: Inventarios';
+                mostrarSelectorTipoInventario();
             } else if (mod === 'stock') {
                 document.getElementById('viewStock').classList.remove('hidden');
                 document.getElementById('viewStock').classList.add('flex');
@@ -1166,23 +1199,96 @@
             inputLote.select();
         }
 
+
+        function mostrarSelectorTipoInventario() {
+            const selP = document.getElementById('panelSelectorTipoInventario');
+            const formP = document.getElementById('panelFormularioConteoInv');
+            if (selP) { selP.classList.remove('hidden'); selP.classList.add('flex'); }
+            if (formP) { formP.classList.add('hidden'); formP.classList.remove('grid'); }
+        }
+
+        function aplicarUiModoConteo() {
+            const esSinLote = (modoConteoActual === 'Conteo Sin Lote');
+            const titulo = document.getElementById('tituloFormularioConteoInv');
+            const badge = document.getElementById('badgeModoInv');
+            const bLote = document.getElementById('bloqueCampoLoteInv');
+            const bVenc = document.getElementById('bloqueCampoVencInv');
+            const bStock = document.getElementById('bloqueCampoStockInv');
+
+            if (titulo) titulo.textContent = '📝 ' + modoConteoActual;
+            if (badge) {
+                badge.textContent = modoConteoActual;
+                badge.className = esSinLote
+                    ? 'text-xs px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold'
+                    : 'text-xs px-2.5 py-0.5 rounded bg-blue-100 text-blue-800 font-bold';
+            }
+            if (bLote) bLote.classList.toggle('hidden', esSinLote);
+            if (bVenc) bVenc.classList.toggle('hidden', esSinLote);
+            if (bStock) {
+                if (esSinLote) {
+                    bStock.classList.remove('col-span-1');
+                    bStock.classList.add('col-span-2');
+                } else {
+                    bStock.classList.remove('col-span-2');
+                    bStock.classList.add('col-span-1');
+                }
+            }
+            document.getElementById('lblModuloActivo').textContent = 'Módulo Inventarios: ' + modoConteoActual;
+        }
+
+        function abrirConteoModo(nuevoModo) {
+            const modoDestino = (nuevoModo === 'Conteo Sin Lote') ? 'Conteo Sin Lote' : 'Conteo X Lote';
+            const hayCambiosPendientes = sesionStockRapido.length > 0 || editInventarioInvId !== null;
+
+            if (modoConteoActual !== modoDestino && hayCambiosPendientes) {
+                const msg = editInventarioInvId !== null
+                    ? '⚠️ Estás editando un inventario guardado en "' + modoConteoActual + '". Si cambias a "' + modoDestino + '", se cancelará la edición y se perderán los cambios no guardados.\n\n¿Deseas continuar?'
+                    : '⚠️ Tienes ' + sesionStockRapido.length + ' línea(s) sin guardar en "' + modoConteoActual + '". Si cambias a "' + modoDestino + '", se perderá la información actual en curso.\n\n¿Deseas continuar?';
+                if (!confirm(msg)) {
+                    return;
+                }
+                sesionStockRapido = [];
+                editIndexLineaInv = null;
+                editInventarioInvId = null;
+                localStorage.removeItem('sesion_stock_rapido');
+                document.getElementById('badgeEditandoInv').classList.add('hidden');
+                document.getElementById('btnCancelarInv').classList.add('hidden');
+                document.getElementById('btnCancelarLineaInv').classList.add('hidden');
+                limpiarCamposInv();
+                renderizarTablaSesionInv();
+            }
+
+            modoConteoActual = modoDestino;
+            aplicarUiModoConteo();
+
+            const selP = document.getElementById('panelSelectorTipoInventario');
+            const formP = document.getElementById('panelFormularioConteoInv');
+            if (selP) { selP.classList.add('hidden'); selP.classList.remove('flex'); }
+            if (formP) { formP.classList.remove('hidden'); formP.classList.add('grid'); }
+        }
+
+        function volverASelectorTipoInventario() {
+            mostrarSelectorTipoInventario();
+        }
+
         function guardarRegistroSesionInv() {
+            const esSinLote = (modoConteoActual === 'Conteo Sin Lote');
             const almacen = document.getElementById('selAlmacenInv').value;
             const fecha = document.getElementById('txtFechaInv').value;
             const resp = document.getElementById('txtResponsableInv').value.trim();
-            const lote = document.getElementById('txtLoteInv').value.trim().toUpperCase();
-            const vencimiento = document.getElementById('txtVencimientoInv').value;
+            const lote = esSinLote ? '' : document.getElementById('txtLoteInv').value.trim().toUpperCase();
+            const vencimiento = esSinLote ? '' : document.getElementById('txtVencimientoInv').value;
             const stock = document.getElementById('txtStockInv').value;
 
             if (!almacen) { alert('Selecciona un almacén.'); return; }
             if (!fecha) { alert('Indica la fecha.'); return; }
             if (!resp) { alert('Indica el responsable.'); return; }
             if (!articuloSeleccionadoInv) { alert('Selecciona un artículo.'); return; }
-            if (!lote) { alert('Indica el lote.'); return; }
-            if (!vencimiento) { alert('Indica el vencimiento.'); return; }
+            if (!esSinLote && !lote) { alert('Indica el lote.'); return; }
+            if (!esSinLote && !vencimiento) { alert('Indica el vencimiento.'); return; }
             if (!stock || isNaN(stock)) { alert('Cantidad inválida.'); return; }
 
-            if (vencimiento < fecha) {
+            if (!esSinLote && vencimiento < fecha) {
                 const continuarCaducado = confirm('⚠️ PRODUCTO CADUCADO: La fecha de caducidad (' + vencimiento + ') es menor a la fecha del inventario (' + fecha + ').\n\nPulsa Aceptar para continuar o Cancelar para corregir la fecha.');
                 if (!continuarCaducado) {
                     document.getElementById('txtVencimientoInv').focus();
@@ -1190,8 +1296,10 @@
                 }
             }
 
-            ultimoLoteUsado = lote;
-            ultimaCaducidadUsada = vencimiento;
+            if (!esSinLote) {
+                ultimoLoteUsado = lote;
+                ultimaCaducidadUsada = vencimiento;
+            }
 
             const artNum = String(articuloSeleccionadoInv['Artículo #']);
             const qty = parseFloat(stock);
@@ -1209,19 +1317,26 @@
             if (editIndexLineaInv !== null) {
                 sesionStockRapido[editIndexLineaInv] = Object.assign({}, ultimoItemCargadoObj);
                 editIndexLineaInv = null;
-                document.getElementById('badgeModoInv').textContent = 'Modo: Nuevo';
+                aplicarUiModoConteo();
                 document.getElementById('btnCancelarLineaInv').classList.add('hidden');
             } else {
-                const existingIdx = sesionStockRapido.findIndex(item => String(item.articuloNum) === artNum && String(item.lote).trim().toUpperCase() === lote);
+                const existingIdx = esSinLote
+                    ? sesionStockRapido.findIndex(item => String(item.articuloNum) === artNum)
+                    : sesionStockRapido.findIndex(item => String(item.articuloNum) === artNum && String(item.lote).trim().toUpperCase() === lote);
                 if (existingIdx !== -1) {
-                    const cadExistente = sesionStockRapido[existingIdx].vencimiento || '';
-                    if (cadExistente && vencimiento && cadExistente !== vencimiento) {
-                        const continuar = confirm('ADVERTENCIA: El artículo y lote "' + lote + '" ya existen en la lista con una fecha de caducidad distinta (' + cadExistente + ' vs ' + vencimiento + '). ¿Deseas continuar y sumar las cantidades?');
-                        if (!continuar) return;
+                    if (esSinLote) {
+                        sesionStockRapido[existingIdx].stock += qty;
+                        alert('¡Consolidado! Total artículo ' + artNum + ': ' + sesionStockRapido[existingIdx].stock);
+                    } else {
+                        const cadExistente = sesionStockRapido[existingIdx].vencimiento || '';
+                        if (cadExistente && vencimiento && cadExistente !== vencimiento) {
+                            const continuar = confirm('ADVERTENCIA: El artículo y lote "' + lote + '" ya existen en la lista con una fecha de caducidad distinta (' + cadExistente + ' vs ' + vencimiento + '). ¿Deseas continuar y sumar las cantidades?');
+                            if (!continuar) return;
+                        }
+                        sesionStockRapido[existingIdx].stock += qty;
+                        if (vencimiento) sesionStockRapido[existingIdx].vencimiento = vencimiento;
+                        alert('¡Consolidado! Total lote ' + lote + ': ' + sesionStockRapido[existingIdx].stock);
                     }
-                    sesionStockRapido[existingIdx].stock += qty;
-                    if (vencimiento) sesionStockRapido[existingIdx].vencimiento = vencimiento;
-                    alert('¡Consolidado! Total lote ' + lote + ': ' + sesionStockRapido[existingIdx].stock);
                 } else {
                     sesionStockRapido.unshift(Object.assign({}, ultimoItemCargadoObj));
                 }
@@ -1304,6 +1419,7 @@
                 if (i !== -1) {
                     const prevVersion = Number(inventariosGuardados[i].version) || 1;
                     inventariosGuardados[i] = Object.assign({}, inventariosGuardados[i], {
+                        modo: modoConteoActual,
                         almacenCodigo: almacen,
                         fechaInventario: fechaInv,
                         fechaRegistro: fechaReg,
@@ -1318,6 +1434,7 @@
             } else {
                 inventariosGuardados.unshift({
                     id: Date.now(),
+                    modo: modoConteoActual,
                     fechaRegistro: fechaReg,
                     fechaInventario: fechaInv,
                     almacenCodigo: almacen,
@@ -1345,10 +1462,19 @@
             }
             cont.innerHTML = inventariosGuardados.map(inv => {
                 const ver = Number(inv.version) || 1;
+                const modoTxt = inv.modo || 'Conteo X Lote';
+                const esSinLote = (modoTxt === 'Conteo Sin Lote');
+                const modoBadgeClass = esSinLote
+                    ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                    : 'bg-indigo-100 text-indigo-800 border border-indigo-200';
+                const xmlBtnHtml = esSinLote
+                    ? '<button type="button" disabled title="XML deshabilitado en Conteo Sin Lote" class="bg-slate-200 text-slate-400 text-xs px-2 py-1 rounded font-semibold cursor-not-allowed opacity-60">📄 XML</button>'
+                    : '<button onclick="exportarXmlMarinoGuardado(' + inv.id + ')" class="bg-purple-600 hover:bg-purple-700 text-white text-xs px-2 py-1 rounded font-semibold transition">📄 XML</button>';
                 return (
                     '<div class="border rounded-lg p-3 bg-slate-50 flex flex-col gap-2">' +
                     '<div class="flex flex-wrap justify-between items-center gap-2">' +
                     '<div class="flex items-center gap-2.5 text-xs flex-wrap">' +
+                    '<span class="font-bold ' + modoBadgeClass + ' px-2 py-0.5 rounded">' + modoTxt + '</span>' +
                     '<span class="font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded">Alm: ' + inv.almacenCodigo + '</span>' +
                     '<span>📅 ' + inv.fechaInventario + '</span>' +
                     '<span>👤 ' + inv.responsable + '</span>' +
@@ -1358,7 +1484,7 @@
                     '<div class="flex gap-1.5 flex-wrap">' +
                     '<button onclick="editarInventarioSesion(' + inv.id + ')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs px-2 py-1 rounded font-semibold transition">✏️ Editar</button>' +
                     '<button onclick="exportarExcelInventarioRapido(' + inv.id + ')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs px-2 py-1 rounded font-semibold transition">📥 Excel</button>' +
-                    '<button onclick="exportarXmlMarinoGuardado(' + inv.id + ')" class="bg-purple-600 hover:bg-purple-700 text-white text-xs px-2 py-1 rounded font-semibold transition">📄 XML</button>' +
+                    xmlBtnHtml +
                     '<button onclick="exportarPdfInventarioRapido(' + inv.id + ')" class="bg-rose-600 hover:bg-rose-700 text-white text-xs px-2 py-1 rounded font-semibold transition">📑 PDF</button>' +
                     '<button onclick="enviarInventarioAGoogleSheets(' + inv.id + ')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-2 py-1 rounded font-semibold transition" title="Subir a la nube Google Sheets">☁️ Sheets</button>' +
                     '<button onclick="eliminarInventarioSesion(' + inv.id + ')" class="bg-red-100 hover:bg-red-200 text-red-700 text-xs px-2 py-1 rounded transition">🗑️</button>' +
@@ -1371,6 +1497,7 @@
             const inv = inventariosGuardados.find(i => i.id === id);
             if (!inv) return;
             editInventarioInvId = id;
+            modoConteoActual = inv.modo || 'Conteo X Lote';
             document.getElementById('selAlmacenInv').value = inv.almacenCodigo;
             document.getElementById('txtFechaInv').value = inv.fechaInventario;
             document.getElementById('txtResponsableInv').value = inv.responsable;
@@ -1385,7 +1512,17 @@
             document.getElementById('badgeEditandoInv').classList.remove('hidden');
             document.getElementById('btnCancelarInv').classList.remove('hidden');
             renderizarTablaSesionInv();
-            cambiarModulo('inventario');
+
+            document.getElementById('viewInicio').classList.add('hidden');
+            document.getElementById('viewInicio').classList.remove('flex');
+            mostrarBotonesNav();
+            document.getElementById('viewInventario').classList.remove('hidden');
+            document.getElementById('viewInventario').classList.add('flex');
+            const selP = document.getElementById('panelSelectorTipoInventario');
+            const formP = document.getElementById('panelFormularioConteoInv');
+            if (selP) { selP.classList.add('hidden'); selP.classList.remove('flex'); }
+            if (formP) { formP.classList.remove('hidden'); formP.classList.add('grid'); }
+            aplicarUiModoConteo();
         }
 
         function cancelarEdicionInventarioSesion() {
@@ -1399,6 +1536,7 @@
         function exportarExcelInventarioRapido(id) {
             const inv = inventariosGuardados.find(i => i.id === id);
             if (!inv) return;
+            const modoTxt = inv.modo || 'Conteo X Lote';
             const rows = inv.items.map(it => ({
                 "Almacén": inv.almacenCodigo,
                 "Fecha": inv.fechaInventario,
@@ -1415,12 +1553,14 @@
                 "Responsable": inv.responsable,
                 "Fecha/Hora Inventario": inv.fechaRegistro,
                 "ID_Inventario": inv.id,
-                "Versión": "v" + (inv.version || 1)
+                "Versión": "v" + (inv.version || 1),
+                "Modo": modoTxt
             }));
             const ws = XLSX.utils.json_to_sheet(rows);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, "Sheet");
-            XLSX.writeFile(wb, 'InventarioRapido_' + inv.almacenCodigo + '_' + inv.fechaInventario + '.xlsx');
+            const prefijo = (modoTxt === 'Conteo Sin Lote') ? 'ConteoSinLote_' : 'ConteoXLote_';
+            XLSX.writeFile(wb, prefijo + inv.almacenCodigo + '_' + inv.fechaInventario + '.xlsx');
         }
 
         function normalizarFechaCaducidadMarino(rawVal) {
@@ -1539,6 +1679,10 @@
         function exportarXmlMarinoGuardado(id) {
             const inv = inventariosGuardados.find(i => i.id === id);
             if (!inv) return;
+            if ((inv.modo || 'Conteo X Lote') === 'Conteo Sin Lote') {
+                alert('La exportación XML está deshabilitada para inventarios en modo "Conteo Sin Lote".');
+                return;
+            }
 
             const almacen = inv.almacenCodigo || 'CE';
             const fechaInv = inv.fechaInventario || new Date().toISOString().slice(0, 10);
@@ -1565,9 +1709,10 @@
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF('p', 'mm', 'a4');
 
+            const modoTxt = inv.modo || 'Conteo X Lote';
             doc.setFontSize(14);
             doc.setTextColor(30, 58, 138);
-            doc.text('REPORTE DE INVENTARIO FÍSICO (CONTEO RÁPIDO)', 14, 18);
+            doc.text('REPORTE DE INVENTARIO FÍSICO (' + modoTxt.toUpperCase() + ')', 14, 18);
 
             doc.setFontSize(9.5);
             doc.setTextColor(71, 85, 105);
@@ -1601,7 +1746,8 @@
                 }
             });
 
-            doc.save('InventarioRapido_' + inv.almacenCodigo + '_' + inv.fechaInventario + '.pdf');
+            const prefPdf = ((inv.modo || 'Conteo X Lote') === 'Conteo Sin Lote') ? 'ConteoSinLote_' : 'ConteoXLote_';
+            doc.save(prefPdf + inv.almacenCodigo + '_' + inv.fechaInventario + '.pdf');
         }
 
                 let sincronizandoSheetsActivo = false;
@@ -1637,9 +1783,11 @@
             if (!inv) return;
 
             const ver = Number(inv.version) || 1;
+            const modoTxt = inv.modo || 'Conteo X Lote';
             const payload = {
                 inventarioId: String(inv.id),
                 version: ver,
+                modo: modoTxt,
                 almacen: inv.almacenCodigo,
                 fechaInventario: inv.fechaInventario,
                 responsable: inv.responsable,
