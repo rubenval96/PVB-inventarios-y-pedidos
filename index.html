@@ -821,7 +821,7 @@
             }
             const ts = new Date().getTime();
             try {
-                const resArt = await fetch('MASTER_ARTICULOS.xlsx?t=' + ts);
+                const resArt = await fetch('MASTER_ARTICULOS_PBV.xlsx?t=' + ts);
                 if (resArt.ok) {
                     const bufArt = await resArt.arrayBuffer();
                     const wbArt = XLSX.read(new Uint8Array(bufArt), { type: 'array' });
